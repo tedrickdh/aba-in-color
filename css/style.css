@@ -6659,3 +6659,91 @@ html {
         margin: 0 auto;
     }
 }
+
+/* =====================================================
+   HOLIDAY PARTY POPUP (auto-expires Dec 20, 2026)
+   ===================================================== */
+
+.holiday-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(20, 4, 8, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.holiday-popup-overlay[hidden] {
+    display: none;
+}
+
+.holiday-popup {
+    position: relative;
+    background: linear-gradient(135deg, #5d0a10 0%, #8f1120 55%, #5d0a10 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 430px;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: 1.25rem 1.25rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.holiday-popup-flyer {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 52vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 1rem;
+}
+
+.holiday-popup h2 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.holiday-popup p {
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.holiday-popup-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 1;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.holiday-popup-close:hover,
+.holiday-popup-close:focus {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 480px) {
+    .holiday-popup {
+        padding: 1rem 1rem 1.25rem;
+    }
+
+    .holiday-popup h2 {
+        font-size: 1.15rem;
+    }
+}

@@ -835,7 +835,43 @@
     </footer>
 
 
-    <script src="js/main.js"></script>
+    <!-- Holiday Party popup — auto-expires Dec 20, 2026: shows through end of day Dec 19, 2026 (America/Chicago), never from Dec 20, 2026 onward -->
+<div class="holiday-popup-overlay" id="holidayPopup" hidden>
+    <div class="holiday-popup" role="dialog" aria-modal="true" aria-label="ABA in Color 2026 Holiday Party invitation">
+        <button class="holiday-popup-close" id="holidayPopupClose" type="button" aria-label="Close holiday party popup">&times;</button>
+        <img class="holiday-popup-flyer" src="images/holiday-party-2026.jpg" alt="Ugly Sweaters, Good Vibes &amp; Karaoke! — ABA in Color 2026 Holiday Party flyer">
+        <h2>Ugly Sweaters, Good Vibes &amp; Karaoke! — 2026 Holiday Party</h2>
+        <p>Friday, December 18, 2026 &middot; 8 PM &ndash; Midnight &middot; Happyzone KTV, XL Galaxy Room</p>
+        <a class="button holiday-popup-rsvp" href="https://bit.ly/abaincolor" target="_blank" rel="noopener noreferrer">RSVP Today</a>
+    </div>
+</div>
+<script>
+(function () {
+    var popup = document.getElementById('holidayPopup');
+    if (!popup) { return; }
+    // Auto-expire gate: midnight America/Chicago at end of Dec 19, 2026 = 2026-12-20T06:00:00Z.
+    if (Date.now() >= Date.parse('2026-12-20T06:00:00Z')) { return; }
+    try {
+        if (sessionStorage.getItem('aicHolidayPopupDismissed') === '1') { return; }
+    } catch (e) { /* sessionStorage unavailable — still show, dismiss works for this view */ }
+    function closePopup() {
+        popup.hidden = true;
+        try { sessionStorage.setItem('aicHolidayPopupDismissed', '1'); } catch (e) {}
+        document.removeEventListener('keydown', onKeyDown);
+    }
+    function onKeyDown(e) {
+        if (e.key === 'Escape' || e.key === 'Esc') { closePopup(); }
+    }
+    popup.hidden = false;
+    document.getElementById('holidayPopupClose').addEventListener('click', closePopup);
+    popup.addEventListener('click', function (e) {
+        if (e.target === popup) { closePopup(); }
+    });
+    document.addEventListener('keydown', onKeyDown);
+})();
+</script>
+
+<script src="js/main.js"></script>
 
 </body>
 
